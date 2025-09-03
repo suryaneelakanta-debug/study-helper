@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Study Helper - Student Support Portal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6fc;
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s;
+    }
+    header {
+      background: #3a6ea5;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(58,110,165,0.08);
+    }
+    h2, h3 {
+      color: #3a6ea5;
+    }
+    ul {
+      padding-left: 1.2rem;
+    }
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .resource-card {
+      background: #f0f4fa;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 1px 3px rgba(58,110,165,0.04);
+      text-align: center;
+    }
+    .resource-card a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: #1b4f72;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .contact, .todo-section, .notes-section, .quote-section {
+      background: #eaf4ff;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+    .todo-list {
+      list-style: none;
+      padding: 0;
+    }
+    .todo-list li {
+      background: #f6fafd;
+      margin: 0.5rem 0;
+      padding: 0.5rem;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .todo-list button {
+      background: #3a6ea5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 0.2rem 0.7rem;
+      cursor: pointer;
+      margin-left: 0.5rem;
+    }
+    .notes-section textarea {
+      width: 90%;
+      height: 60px;
+      margin-top: 0.5rem;
+      border-radius: 5px;
+      border: 1px solid #b0c4de;
+      padding: 0.5rem;
+    }
+    .mode-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+    .mode-toggle button {
+      background: #eaf4ff;
+      border: 1px solid #3a6ea5;
+      color: #3a6ea5;
+      padding: 0.5rem 1rem;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    body.dark-mode {
+      background: #222d3b;
+      color: #f4f6fc;
+    }
+    body.dark-mode .container,
+    body.dark-mode .resource-card,
+    body.dark-mode .contact,
+    body.dark-mode .todo-section,
+    body.dark-mode .notes-section,
+    body.dark-mode .quote-section {
+      background: #2a3550;
+      color: #f4f6fc;
+    }
+    .quote-section {
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 90%;
+      margin: 0.3rem 0;
+      padding: 0.4rem;
+      border-radius: 5px;
+      border: 1px solid #b0c4de;
+    }
+    .contact-form button {
+      background: #3a6ea5;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 0.5rem 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+    footer {
+      text-align: center;
+      color: #777;
+      margin: 3rem 0 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="mode-toggle">
+    <button onclick="toggleMode()">Toggle Dark/Light Mode</button>
+  </div>
+  <header>
+    <h1>Study Helper</h1>
+    <p>Your student portal for study tips, resources, and support!</p>
+  </header>
+  <div class="container">
+    <section class="quote-section" id="quoteSection">
+      “Education is the most powerful weapon which you can use to change the world.” — Nelson Mandela
+    </section>
+    <section>
+      <h2>Top Study Tips</h2>
+      <ul>
+        <li>Set clear, achievable goals for each study session.</li>
+        <li>Create a distraction-free study environment.</li>
+        <li>Take regular breaks to boost your focus.</li>
+        <li>Use practice tests to check your understanding.</li>
+        <li>Summarize notes in your own words.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Useful Resources</h2>
+      <div class="resources">
+        <div class="resource-card">
+          <h3>Khan Academy</h3>
+          <a href="https://www.khanacademy.org/" target="_blank">Visit</a>
+        </div>
+        <div class="resource-card">
+          <h3>Coursera</h3>
+          <a href="https://www.coursera.org/" target="_blank">Visit</a>
+        </div>
+        <div class="resource-card">
+          <h3>Quizlet</h3>
+          <a href="https://quizlet.com/" target="_blank">Visit</a>
+        </div>
+        <div class="resource-card">
+          <h3>OpenStax</h3>
+          <a href="https://openstax.org/" target="_blank">Visit</a>
+        </div>
+        <div class="resource-card">
+          <h3>edX</h3>
+          <a href="https://www.edx.org/" target="_blank">Visit</a>
+        </div>
+      </div>
+    </section>
+    <section class="todo-section">
+      <h2>Study To-Do List</h2>
+      <input type="text" id="todoInput" placeholder="Add a task..." />
+      <button onclick="addTodo()">Add</button>
+      <ul class="todo-list" id="todoList"></ul>
+    </section>
+    <section class="notes-section">
+      <h2>Quick Notes</h2>
+      <textarea id="notesArea" placeholder="Write your notes here..."></textarea>
+      <br>
+      <button onclick="saveNotes()">Save Notes</button>
+      <div id="savedNotes"></div>
+    </section>
+    <section class="contact">
+      <h2>Contact & Help</h2>
+      <form class="contact-form" onsubmit="return submitContactForm()">
+        <input type="text" id="contactName" placeholder="Your Name" required />
+        <input type="email" id="contactEmail" placeholder="Your Email" required />
+        <textarea id="contactMessage" placeholder="Your message or question..." required></textarea>
+        <br>
+        <button type="submit">Send</button>
+      </form>
+      <div id="contactStatus"></div>
+      <p>Or email: <a href="mailto:help@studyhelper.com">help@studyhelper.com</a></p>
+    </section>
+  </div>
+  <footer>
+    &copy; 2025 Study Helper Portal — Helping students succeed!
+  </footer>
+  <script>
+    // Dark/Light mode toggle
+    function toggleMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+    // To-Do List Feature
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const value = input.value.trim();
+      if (value) {
+        const list = document.getElementById('todoList');
+        const li = document.createElement('li');
+        li.innerHTML = value + '<button onclick="removeTodo(this)">Done</button>';
+        list.appendChild(li);
+        input.value = '';
+        saveTodos();
+      }
+    }
+    function removeTodo(btn) {
+      btn.parentElement.remove();
+      saveTodos();
+    }
+    function saveTodos() {
+      const tasks = [];
+      document.querySelectorAll('#todoList li').forEach(li => {
+        tasks.push(li.childNodes[0].textContent);
+      });
+      localStorage.setItem('studentTodos', JSON.stringify(tasks));
+    }
+    function loadTodos() {
+      const tasks = JSON.parse(localStorage.getItem('studentTodos') || '[]');
+      const list = document.getElementById('todoList');
+      list.innerHTML = '';
+      tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.innerHTML = task + '<button onclick="removeTodo(this)">Done</button>';
+        list.appendChild(li);
+      });
+    }
+    // Notes Feature
+    function saveNotes() {
+      const notes = document.getElementById('notesArea').value;
+      localStorage.setItem('studentNotes', notes);
+      document.getElementById('savedNotes').innerText = "Notes saved!";
+    }
+    // Contact Form Feature (demo only)
+    function submitContactForm() {
+      document.getElementById('contactStatus').innerText = "Thank you! We'll reply soon.";
+      document.querySelector('.contact-form').reset();
+      return false; // Prevent actual submission
+    }
+    window.onload = function() {
+      const saved = localStorage.getItem('studentNotes');
+      if (saved) document.getElementById('notesArea').value = saved;
+      loadTodos();
+    }
+  </script>
+</body>
+</html>
